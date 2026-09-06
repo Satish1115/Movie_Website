@@ -1,16 +1,69 @@
-# React + Vite
+# Netflix Clone Web App 🍿
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, fully functional Netflix clone built with React, Vite, and Firebase. It features user authentication, a movie player, search functionality, and a personalized watchlist.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **User Authentication:** Sign up, log in, and reset passwords using Firebase Auth (Email/Password & Google Login).
+- **Movie Database:** Browse and search for your favorite movies.
+- **My List:** Add and remove movies from your personal watchlist.
+- **Video Player:** Watch movie trailers directly in the app.
+- **Responsive UI:** A sleek, dark-themed user interface inspired by Netflix.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React 19, Vite, React Router DOM
+- **Backend/Services:** Firebase (Authentication, Firestore Database, Hosting)
+- **Styling:** CSS (Netflix aesthetic)
+- **Notifications:** React Toastify
 
-## Expanding the ESLint configuration
+## 📦 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Follow these steps to run the project locally on your machine.
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) installed (v18 or higher recommended)
+- A [Firebase](https://firebase.google.com/) project for authentication and database services.
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Satish1115/Movie_Website.git
+   cd Movie_Website
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables:**
+   - Copy the `.env.example` file and rename it to `.env`.
+   - Fill in your Firebase configuration keys:
+     ```env
+     VITE_FIREBASE_API_KEY="your_api_key_here"
+     VITE_FIREBASE_AUTH_DOMAIN="your_project_id.firebaseapp.com"
+     VITE_FIREBASE_PROJECT_ID="your_project_id"
+     VITE_FIREBASE_STORAGE_BUCKET="your_project_id.appspot.com"
+     VITE_FIREBASE_MESSAGING_SENDER_ID="your_messaging_sender_id"
+     VITE_FIREBASE_APP_ID="your_app_id"
+     ```
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+5. **Open the app:**
+   Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## 🤝 Contributing
+
+Contributions are welcome! If you'd like to improve the app or add new features, please follow these steps:
+1. Fork the repository.
+2. Create a new feature branch (`git checkout -b feature/amazing-feature`).
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`).
+4. Push to the branch (`git push origin feature/amazing-feature`).
+5. Open a Pull Request.
