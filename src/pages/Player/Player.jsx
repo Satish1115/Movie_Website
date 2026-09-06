@@ -81,8 +81,8 @@ const Player = () => {
     fetch(`https://api.themoviedb.org/3/${type}/${id}?append_to_response=videos,credits,similar,external_ids&language=en-US`, options)
       .then(res => res.json())
       .then(data => {
-        const trailer = data.videos.results.find(vid => vid.type === "Trailer" || vid.type === "Teaser") || data.videos.results[0];
-        const director = data.credits.crew.find(person => person.job === "Director");
+        const trailer = data.videos?.results?.find(vid => vid.type === "Trailer" || vid.type === "Teaser") || data.videos?.results?.[0];
+        const director = data.credits?.crew?.find(person => person.job === "Director");
 
         setApiData({
           name: data.original_title || data.original_name || data.name,
@@ -99,7 +99,7 @@ const Player = () => {
           budget: data.budget || 0,
           revenue: data.revenue || 0,
           original_language: data.original_language,
-          cast: data.credits.cast.slice(0, 14),
+          cast: data.credits?.cast?.slice(0, 14) || [],
           director: director ? director.name : "Unknown",
           similar: data.similar ? data.similar.results : [],
           status: data.status,
@@ -128,15 +128,21 @@ const Player = () => {
     <div className="player">
       <img src={back_arrow_icon} alt="Back" onClick={() => { navigate(-1) }} className='back-btn' />
 
-      <iframe
-        width="90%"
-        height="90%"
-        src={`https://www.youtube.com/embed/${apiData.key}`}
-        title="trailer"
-        frameBorder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-      ></iframe>
+      {apiData.key ? (
+        <iframe
+          width="90%"
+          height="90%"
+          src={`https://www.youtube.com/embed/${apiData.key}`}
+          title="trailer"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        ></iframe>
+      ) : (
+        <div style={{ width: '90%', height: '90%', display: 'flex', justifyContent: 'center', alignItems: 'center', background: '#111', color: '#fff', borderRadius: '8px' }}>
+          <h2>No Trailer Available</h2>
+        </div>
+      )}
 
       <div className="player-info">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
